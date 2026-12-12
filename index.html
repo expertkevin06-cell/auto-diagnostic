@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05070f">
-<meta name="description" content="KEV FUSION 2026 — Plateforme de diagnostic automobile expert : pannes connues, campagnes de rappel, TSB, codes DTC et plans d'entretien. Toutes marques 2017-2027.">
+<meta name="description" content="KEV FUSION 2026 — Plateforme de diagnostic automobile expert : pannes connues, campagnes de rappel, TSB, codes DTC, coûts de remise en état et plans d'entretien. Toutes marques 2017-2027.">
 <title>KEV FUSION 2026 — Auto Diagnostic Pro</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png" fetchpriority="high">
@@ -85,7 +85,7 @@
     <div class="hero">
       <div class="hero-tag"><span class="dot"></span> Base technique 2017 → 2027</div>
       <h1 class="hero-title">Le diagnostic automobile<br><span class="grad-txt">au niveau ingénieur.</span></h1>
-      <p class="hero-sub">Pannes connues, campagnes de rappel, bulletins techniques, codes DTC corrélés et plans d'entretien détaillés — pour chaque marque, modèle, motorisation et puissance.</p>
+      <p class="hero-sub">Pannes connues, campagnes de rappel, bulletins techniques, codes DTC corrélés, coûts de remise en état et plans d'entretien détaillés — pour chaque marque, modèle, motorisation et puissance.</p>
       <div class="hero-stats">
         <div class="stat"><b id="hs-brands">—</b><i>marques</i></div>
         <div class="stat"><b id="hs-models">—</b><i>modèles</i></div>
@@ -117,7 +117,7 @@
       <article class="feature"><span class="f-ico" style="--fc:#4ade80">⚠️</span><h3>Pannes & rappels</h3><p>Campagnes officielles corrélées au modèle et à la motorisation réellement sélectionnés.</p></article>
       <article class="feature"><span class="f-ico" style="--fc:#22d3ee">📄</span><h3>TSB & bulletins</h3><p>Notes techniques constructeur classées par criticité, avec procédure d'application.</p></article>
       <article class="feature"><span class="f-ico" style="--fc:#f59e0b">🧰</span><h3>Plan d'entretien</h3><p>Normes d'huile, capacités, intervalles normal et sévère, distribution, freinage, SOH batterie.</p></article>
-      <article class="feature"><span class="f-ico" style="--fc:#a78bfa">🔬</span><h3>Recherche massive</h3><p>52 axes techniques balayés et scorés pour le véhicule exact que vous diagnostiquez.</p></article>
+      <article class="feature"><span class="f-ico" style="--fc:#a78bfa">💶</span><h3>Remise en état chiffrée</h3><p>Méthode de réparation, coût estimatif pièces + MO et conséquences réelles si non traité.</p></article>
     </div>
   </section>
 
@@ -138,7 +138,7 @@
     </div>
   </section>
 
-  <!-- ══════════ ACCEPTé ══════════ -->
+  <!-- ══════════ ACCEPTÉ ══════════ -->
   <section id="screen-accepted" class="screen">
     <div class="card card-glow center-card">
       <div class="pulse-ring ok"><span>✅</span></div>
@@ -150,7 +150,7 @@
     </div>
   </section>
 
-  <!-- ══════════ REFUSé ══════════ -->
+  <!-- ══════════ REFUSÉ ══════════ -->
   <section id="screen-refused" class="screen">
     <div class="card card-glow center-card">
       <div class="pulse-ring bad"><span>❌</span></div>
@@ -160,7 +160,7 @@
     </div>
   </section>
 
-  <!-- ══════════ RéVOQUé ══════════ -->
+  <!-- ══════════ RÉVOQUÉ ══════════ -->
   <section id="screen-revoked" class="screen">
     <div class="card card-glow center-card">
       <div class="pulse-ring bad"><span>🔒</span></div>
@@ -201,37 +201,45 @@
         <button class="btn btn-success" data-tab="app" onclick="enterApp()">🚗 Diagnostic</button>
       </nav>
 
+      <!-- ── ACCÈS / CONTRÔLES ── -->
       <div id="tab-access">
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Autoriser un tiers</h3>
         <div class="grid-2">
           <input type="text" id="new-prenom" placeholder="Prénom du tiers">
           <button class="btn btn-success" onclick="addUser()">✓ Autoriser</button>
         </div>
+
         <h3 class="sec-title"><i style="--sc:#22d3ee"></i>Tableau des accès — temps réel</h3>
         <div class="table-shell"><div id="users-table-container"><div class="loader">Chargement des accès…</div></div></div>
-        <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Contrôles d'intégrité</h3>
+
+        <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Contrôles d'intégrité & cache local</h3>
         <button class="btn btn-secondary" onclick="attributionAudit(true)">🧬 Auto-vérification des attributions</button>
         <div id="attrib-box"></div>
         <button class="btn btn-admin" onclick="engineAudit(true)">🛡️ Audit & correction des motorisations</button>
         <div id="engine-box"></div>
         <button class="btn btn-secondary" onclick="selfTest(false)">🩺 Auto-test complet</button>
         <div id="selftest-box" class="test-grid"></div>
-        <button class="btn btn-secondary" onclick="perfAPI.integrity(true)">🔎 Vérification corrélation des fichiers</button>
+        <button class="btn btn-secondary" onclick="verifyIntegrity(true)">🔎 Vérification corrélation des fichiers</button>
         <div id="integ-box"></div>
+        <button class="btn btn-success" onclick="seedLocal(true)">💾 Sauvegarde locale massive (IndexedDB)</button>
+        <div id="idb-box"></div>
         <div class="btn-row">
           <button class="btn btn-success" onclick="shareAPK()">📤 Partager l'application</button>
           <button class="btn btn-danger" onclick="logoutAdmin()">Déconnexion</button>
         </div>
       </div>
 
+      <!-- ── BASE ── -->
       <div id="tab-data" class="hidden">
         <div class="locknote">🔒 Import et export de la base : administrateur uniquement.</div>
+
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Export complet</h3>
-        <p class="meta">Marques, modèles, motorisations, pannes, campagnes, fiches expert, protocoles dérivés, DTC et bulletins.</p>
+        <p class="meta">Marques, modèles, motorisations, pannes, campagnes, fiches expert (remise en état + coût + conséquences), protocoles dérivés, DTC et bulletins.</p>
         <div class="btn-row">
           <button class="btn btn-success" onclick="exportJSON()">📤 Télécharger le JSON</button>
           <button class="btn btn-secondary" onclick="copyJSON()">📋 Copier</button>
         </div>
+
         <h3 class="sec-title"><i style="--sc:#22d3ee"></i>Restaurer / fusionner</h3>
         <label class="file-drop">
           <input type="file" id="restore-file" accept=".json,application/json">
@@ -294,6 +302,11 @@
             <input id="is-dtc" placeholder="DTC liés (ex : P0401, P20EE)">
           </div>
           <input id="is-url" placeholder="URL de la source officielle">
+          <input id="is-repair" placeholder="🔧 Méthode de remise en état">
+          <div class="grid-2">
+            <input id="is-cost" placeholder="💶 Coût estimatif (ex : 300-700)">
+            <input id="is-consq" placeholder="⚠️ Conséquences si non traité">
+          </div>
           <button class="btn btn-success" onclick="addIssue()">+ Enregistrer la fiche</button>
         </div>
 
@@ -320,6 +333,11 @@
             <option>Campagne constructeur</option><option>Rappel Conso</option><option>Safety Gate</option>
             <option>NHTSA</option><option>TSB constructeur</option><option>L'Argus / Caradisiac</option>
           </select>
+          <input id="ex-repair" placeholder="🔧 Méthode de remise en état">
+          <div class="grid-2">
+            <input id="ex-cost" placeholder="💶 Coût estimatif (ex : 450-900)">
+            <input id="ex-consq" placeholder="⚠️ Conséquences si non traité">
+          </div>
           <button class="btn btn-success" onclick="addExpert()">+ Enregistrer la fiche expert</button>
         </div>
 
@@ -338,11 +356,12 @@
 
         <div class="form-block">
           <h3 class="sec-title"><i style="--sc:#4ade80"></i>Import massif JSON</h3>
-          <textarea id="import-json" rows="5" placeholder='[{"type":"issue","brand":"dacia","model":"Bigster","title":"…","detail":"…","source":"Rappel Conso"}]'></textarea>
+          <textarea id="import-json" rows="5" placeholder='[{"type":"issue","brand":"dacia","model":"Bigster","title":"…","detail":"…","source":"Rappel Conso","repair":"…","cost":[300,700],"consequences":"…"}]'></textarea>
           <button class="btn btn-success" onclick="importJSON()">📥 Importer le lot</button>
         </div>
       </div>
 
+      <!-- ── MAJ & DIFFUSION ── -->
       <div id="tab-update" class="hidden">
         <h3 class="sec-title"><i style="--sc:#f59e0b"></i>Mise à jour manuelle massive</h3>
         <p class="meta" id="update-next">—</p>
@@ -372,9 +391,9 @@
         <div id="update-log" class="logbox"></div>
 
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Diffuser aux tiers</h3>
-        <div class="locknote">📡 Publie le palier courant vers tous les tiers autorisés. Ils recevront la mise à jour <b>automatiquement à leur connexion</b>, avec notification. Les tiers ne peuvent ni importer ni exporter la base.</div>
+        <div class="locknote">📡 Publie le palier courant (avec remise en état, coûts et conséquences) vers tous les tiers autorisés. Ils recevront la mise à jour <b>automatiquement à leur connexion</b>, avec notification. Les tiers ne peuvent ni importer ni exporter la base.</div>
         <div id="release-state"></div>
-        <input type="text" id="broadcast-note" placeholder="Note de diffusion (ex : palier 5 — 10 000 fiches, campagnes AdBlue)">
+        <input type="text" id="broadcast-note" placeholder="Note de diffusion (ex : palier 6 — 10 000 fiches + coûts de remise en état)">
         <label class="switch">
           <input type="checkbox" id="broadcast-force" checked>
           <span class="slider"></span>
@@ -382,7 +401,7 @@
         </label>
         <button class="btn btn-success btn-lg" onclick="broadcastRelease()"><span>📡</span> Diffuser la mise à jour</button>
 
-        <div class="locknote">ℹ️ Chaque MAJ manuelle incrémente un palier : nouveaux axes croisés avec les motorisations, plus modèles, campagnes et TSB. « Balayage complet » couvre les 52 axes ; un axe précis cible un système.</div>
+        <div class="locknote">ℹ️ Chaque MAJ manuelle incrémente un palier : nouveaux axes croisés avec les motorisations, plus modèles, campagnes et TSB. Les fiches dérivées embarquent automatiquement 🔧 remise en état, 💶 coût et ⚠️ conséquences.</div>
         <h3 class="sec-title"><i style="--sc:#22d3ee"></i>Veille multi-sources</h3>
         <div id="veille-box" class="linkwrap"></div>
       </div>
@@ -410,7 +429,7 @@
       <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Recherche par symptôme</h3>
       <div class="search-shell">
         <span class="search-ico">🔎</span>
-        <input type="text" id="expert-search" placeholder="courroie, AdBlue, servofrein, P0420, claquement…" oninput="expertSearch()">
+        <input type="text" id="expert-search" placeholder="courroie, AdBlue, servofrein, P0420, coût, conséquence…" oninput="expertSearch()">
       </div>
       <p class="chips">
         <button class="chip" onclick="qs('courroie')">Courroie</button>
@@ -428,6 +447,8 @@
         <button class="chip" onclick="qs('boîte')">Boîte</button>
         <button class="chip" onclick="qs('surchauffe')">Surchauffe</button>
         <button class="chip" onclick="qs('corrosion')">Corrosion</button>
+        <button class="chip" onclick="qs('coût')">Coût</button>
+        <button class="chip" onclick="qs('conséquence')">Conséquences</button>
         <button class="chip" onclick="qs('TSB')">TSB</button>
         <button class="chip" onclick="qs('rappel')">Rappels</button>
       </p>
@@ -497,7 +518,7 @@
         </label>
       </div>
       <button class="btn btn-admin btn-lg" onclick="massSearch()"><span>🔬</span> Lancer la recherche massive corrélée</button>
-      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Rendu progressif pour une réactivité maximale.</p>
+      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Chaque fiche affiche 🔧 remise en état, 💶 coût et ⚠️ conséquences.</p>
       <div id="mass-box"><p class="muted">Sélectionnez marque + modèle + motorisation, puis lancez la recherche.</p></div>
       <div id="release-info"></div>
     </div>
@@ -517,7 +538,7 @@
       <button class="btn btn-secondary" onclick="toggleHistory()">📋 Afficher / masquer</button>
       <div id="hist-box" class="hidden"></div>
       <h3 class="sec-title sub"><i style="--sc:#4ade80"></i>Rapport</h3>
-      <button class="btn btn-admin" onclick="printReport()">🖨️ Générer le rapport PDF (diagnostic + entretien)</button>
+      <button class="btn btn-admin" onclick="printReport()">🖨️ Générer le rapport PDF (diagnostic + coûts + entretien)</button>
       <h3 class="sec-title sub"><i style="--sc:#22d3ee"></i>Sources officielles & spécialisées</h3>
       <div class="links-row">
         <a target="_blank" rel="noopener" href="https://www.rappel.conso.gouv.fr/">Rappel Conso 🇫🇷</a>
@@ -534,13 +555,14 @@
     </div>
   </section>
 
-  <footer class="foot"><span>KEV FUSION 2026</span><i>Diagnostic · Rappels · TSB · DTC · Entretien</i></footer>
+  <footer class="foot"><span>KEV FUSION 2026</span><i>Diagnostic · Rappels · TSB · DTC · Coûts · Entretien</i></footer>
 </main>
 
 <button id="install-btn" class="install-fab hidden" onclick="installApp()">📲 Installer l'application</button>
 <button class="totop" id="totop" onclick="__toTop()" aria-label="Remonter">↑</button>
 <div id="print-report"></div>
 
+<!-- ══════════ ORDRE IMPÉRATIF : app → repair → perf ══════════ -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="./firebase-config.js"></script>
@@ -548,6 +570,7 @@
 <script src="./enrich.js"></script>
 <script src="./maintenance.js"></script>
 <script src="./app.js"></script>
+<script src="./repair.js"></script>
 <script src="./perf.js"></script>
 
 <script>
