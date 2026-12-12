@@ -1,72 +1,21 @@
-const CACHE = "kev-fusion-v25";
-const IMG_CACHE = "kev-fusion-img-v25";
-const SDK_CACHE = "kev-fusion-sdk-v25";
-
-const CORE = [
-  "./", "./index.html", "./manifest.json", "./styles.css",
-  "./data.js", "./enrich.js", "./maintenance.js", "./app.js", "./perf.js",
-  "./firebase-config.js", "./icon-192.png", "./icon-512.png"
-];
-
-self.addEventListener("install", e => {
-  self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))));
-});
-
-self.addEventListener("activate", e => {
-  e.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(k => k !== CACHE && k !== IMG_CACHE && k !== SDK_CACHE).map(k => caches.delete(k))
-    )).then(() => self.clients.claim())
-  );
-});
-
-function put(cacheName, req, res) {
-  if (!res || (res.status !== 200 && res.type !== "opaque")) return;
-  caches.open(cacheName).then(c => c.put(req, res.clone())).catch(() => {});
-}
-function withTimeout(p, ms) {
-  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("sw-timeout")), ms))]);
-}
-function navigation(e) {
-  const net = fetch(e.request).then(r => { put(CACHE, e.request, r); return r; });
-  return withTimeout(net, 2500).catch(() =>
-    caches.match(e.request).then(c => c || caches.match("./index.html")).then(c => {
-      if (c) { fetch(e.request).then(r => put(CACHE, e.request, r)).catch(() => {}); }
-      return c || Response.error();
-    })
-  );
-}
-function swr(e) {
-  return caches.match(e.request).then(c => {
-    const f = fetch(e.request).then(r => { put(CACHE, e.request, r); return r; }).catch(() => c);
-    return c || f;
-  });
-}
-function sdkFirst(e) {
-  return caches.match(e.request).then(c => {
-    if (c) { fetch(e.request).then(r => put(SDK_CACHE, e.request, r)).catch(() => {}); return c; }
-    return fetch(e.request).then(r => { put(SDK_CACHE, e.request, r); return r; });
-  });
-}
-function imgFirst(e) {
-  return caches.match(e.request).then(c => c || fetch(e.request).then(r => { put(IMG_CACHE, e.request, r); return r; }));
-}
-
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
-  const url = new URL(e.request.url);
-  const host = url.hostname;
-  if (host.includes("firebasedatabase") || host.includes("firebaseio") || host.includes("googleapis.com/")) {
-    e.respondWith(fetch(e.request)); return;
+const CACHE="kev-fusion-v26", IMG_CACHE="kev-fusion-img-v26", SDK_CACHE="kev-fusion-sdk-v26";
+const CORE=["./","./index.html","./manifest.json","./styles.css","./data.js","./enrich.js","./maintenance.js","./app.js","./repair.js","./perf.js","./firebase-config.js","./icon-192.png","./icon-512.png"];
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))));});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==IMG_CACHE&&x!==SDK_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
+function put(n,r,q){if(!r||(r.status!==200&&r.type!=="opaque"))return;caches.open(n).then(c=>c.put(q,r.clone())).catch(()=>{});}
+function to(p,ms){return Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error("t")),ms))]);}
+self.addEventListener("fetch",e=>{
+  if(e.request.method!=="GET")return;
+  const u=new URL(e.request.url),h=u.hostname;
+  if(h.includes("firebasedatabase")||h.includes("firebaseio")||h.includes("googleapis.com/")){e.respondWith(fetch(e.request));return;}
+  if(e.request.mode==="navigate"){
+    e.respondWith(to(fetch(e.request).then(r=>{put(CACHE,r,e.request);return r;}),2500)
+      .catch(()=>caches.match(e.request).then(c=>c||caches.match("./index.html")).then(c=>{if(c)fetch(e.request).then(r=>put(CACHE,r,e.request)).catch(()=>{});return c||Response.error();})));
+    return;
   }
-  if (e.request.mode === "navigate") { e.respondWith(navigation(e)); return; }
-  if (host === "www.gstatic.com" || host === "fonts.gstatic.com") { e.respondWith(sdkFirst(e)); return; }
-  if (host.includes("unsplash") || host.includes("images.")) { e.respondWith(imgFirst(e)); return; }
-  if (url.origin === self.location.origin) { e.respondWith(swr(e)); return; }
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+  if(h==="www.gstatic.com"||h==="fonts.gstatic.com"){e.respondWith(caches.match(e.request).then(c=>{if(c){fetch(e.request).then(r=>put(SDK_CACHE,r,e.request)).catch(()=>{});return c;}return fetch(e.request).then(r=>{put(SDK_CACHE,r,e.request);return r;});}));return;}
+  if(h.includes("unsplash")||h.includes("images.")){e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request).then(r=>{put(IMG_CACHE,r,e.request);return r;})));return;}
+  if(u.origin===self.location.origin){e.respondWith(caches.match(e.request).then(c=>{const f=fetch(e.request).then(r=>{put(CACHE,r,e.request);return r;}).catch(()=>c);return c||f;}));return;}
+  e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));
 });
-
-self.addEventListener("message", e => {
-  if (e.data === "SKIP_WAITING") self.skipWaiting();
-});
+self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting();});
