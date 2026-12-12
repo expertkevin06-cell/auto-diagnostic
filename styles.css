@@ -413,3 +413,14 @@ tbody tr:last-child td{border-bottom:none}
   #print-report .srclink,#print-report .chip,#print-report canvas,#print-report .links-row,#print-report .jumpbar,#print-report .veh-recap{display:none!important}
   #print-report a{color:#000;text-decoration:none}
 }
+/* ══════════ v26 : remise en état / coût / conséquences / cache ══════════ */
+.fixline{font-size:12.5px;color:#cbd5e1;margin:6px 0;line-height:1.6}
+.fixline b{color:#4ade80}
+.costline{font-size:12.5px;color:#fbbf24;margin:4px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.consline{font-size:12px;color:#fca5a5;margin:5px 0 2px;line-height:1.55;background:rgba(239,68,68,.07);border-left:3px solid #ef4444;border-radius:6px;padding:6px 9px}
+.idbline{color:#22d3ee}
+.boot-status{position:fixed;left:50%;bottom:18px;transform:translate(-50%,14px);z-index:9998;background:linear-gradient(120deg,#0c1424,#101c31);border:1px solid rgba(74,222,128,.35);color:#eef4fb;padding:9px 16px;border-radius:24px;font-size:12.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:92%;text-align:center}
+.boot-status.show{opacity:1;transform:translate(-50%,0)}
+.integ-ok{color:#4ade80}
+.integ-ko{color:#fca5a5;background:rgba(239,68,68,.08);border-left:3px solid #ef4444;padding:8px 10px;border-radius:8px}
+.issue-card{contain-intrinsic-size:auto 210px}
