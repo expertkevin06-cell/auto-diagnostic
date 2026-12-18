@@ -1,7 +1,9 @@
-const CACHE="kev-fusion-v26", IMG_CACHE="kev-fusion-img-v26", SDK_CACHE="kev-fusion-sdk-v26";
-const CORE=["./","./index.html","./manifest.json","./styles.css","./data.js","./enrich.js","./maintenance.js","./app.js","./repair.js","./perf.js","./firebase-config.js","./icon-192.png","./icon-512.png"];
+const CACHE="kev-fusion-v27", IMG_CACHE="kev-fusion-img-v27", SDK_CACHE="kev-fusion-sdk-v27";
+const CORE=["./","./index.html","./manifest.json","./styles.css","./data.js","./enrich.js","./maintenance.js","./app.js","./repair.js","./security.js","./perf.js","./firebase-config.js","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))));});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!==IMG_CACHE&&x!==SDK_CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
+self.addEventListener("activate",e=>{
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!==IMG_CACHE&&k!==SDK_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
 function put(n,r,q){if(!r||(r.status!==200&&r.type!=="opaque"))return;caches.open(n).then(c=>c.put(q,r.clone())).catch(()=>{});}
 function to(p,ms){return Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error("t")),ms))]);}
 self.addEventListener("fetch",e=>{
@@ -18,4 +20,7 @@ self.addEventListener("fetch",e=>{
   if(u.origin===self.location.origin){e.respondWith(caches.match(e.request).then(c=>{const f=fetch(e.request).then(r=>{put(CACHE,r,e.request);return r;}).catch(()=>c);return c||f;}));return;}
   e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));
 });
-self.addEventListener("message",e=>{if(e.data==="SKIP_WAITING")self.skipWaiting();});
+self.addEventListener("message",e=>{
+  if(e.data==="SKIP_WAITING")self.skipWaiting();
+  if(e.data==="PURGE_ALL"){caches.keys().then(ks=>Promise.all(ks.map(k=>caches.delete(k))));}
+});
