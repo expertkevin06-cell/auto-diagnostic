@@ -110,7 +110,7 @@
       <button class="btn btn-primary btn-lg" onclick="requestAccess()"><span>📨</span> Envoyer la demande d'accès</button>
       <div class="or-sep"><span>ou</span></div>
       <button class="btn btn-ghost" onclick="showAdminLogin()">🔐 Espace administrateur</button>
-      <p class="meta center">Accès en lecture seule · synchronisation automatique de la base à chaque connexion.</p>
+      <p class="meta center">Accès en lecture seule · synchronisation automatique de la base à chaque connexion · aucune donnée stockée sur l'appareil d'un tiers.</p>
     </div>
 
     <div class="feature-grid">
@@ -146,7 +146,7 @@
       <p class="lead">Bienvenue <strong id="accepted-name"></strong>.</p>
       <p class="sync-line" id="tier-sync">🔄 Synchronisation de la base au lancement…</p>
       <button class="btn btn-primary btn-lg" onclick="enterApp()"><span>🚗</span> Ouvrir le poste de diagnostic</button>
-      <div class="locknote">👤 Accès tiers : la base se met à jour automatiquement à chaque connexion. Import, export et mise à jour manuelle sont réservés à l'administrateur.</div>
+      <div class="locknote">👤 Accès tiers : lecture seule, base synchronisée automatiquement à chaque connexion, aucune sauvegarde locale. Import, export et mise à jour manuelle sont réservés à l'administrateur.</div>
     </div>
   </section>
 
@@ -175,7 +175,7 @@
     <div class="card card-glow center-card narrow">
       <div class="card-head center-head">
         <span class="card-ico">🔐</span>
-        <div><h2>Connexion administrateur</h2><p class="card-sub">Mise à jour massive · diffusion · import / export</p></div>
+        <div><h2>Connexion administrateur</h2><p class="card-sub">Mise à jour massive · diffusion · import / export · sauvegarde locale</p></div>
       </div>
       <label class="field">
         <span class="field-lbl">Mot de passe</span>
@@ -212,7 +212,7 @@
         <h3 class="sec-title"><i style="--sc:#22d3ee"></i>Tableau des accès — temps réel</h3>
         <div class="table-shell"><div id="users-table-container"><div class="loader">Chargement des accès…</div></div></div>
 
-        <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Contrôles d'intégrité & cache local</h3>
+        <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Intégrité, cache local & sécurité</h3>
         <button class="btn btn-secondary" onclick="attributionAudit(true)">🧬 Auto-vérification des attributions</button>
         <div id="attrib-box"></div>
         <button class="btn btn-admin" onclick="engineAudit(true)">🛡️ Audit & correction des motorisations</button>
@@ -223,6 +223,7 @@
         <div id="integ-box"></div>
         <button class="btn btn-success" onclick="seedLocal(true)">💾 Sauvegarde locale massive (IndexedDB)</button>
         <div id="idb-box"></div>
+
         <div class="btn-row">
           <button class="btn btn-success" onclick="shareAPK()">📤 Partager l'application</button>
           <button class="btn btn-danger" onclick="logoutAdmin()">Déconnexion</button>
@@ -231,7 +232,7 @@
 
       <!-- ── BASE ── -->
       <div id="tab-data" class="hidden">
-        <div class="locknote">🔒 Import et export de la base : administrateur uniquement.</div>
+        <div class="locknote">🔒 Import et export de la base : administrateur uniquement. Un tiers ne dispose d'aucune persistance locale ni d'accès à ces fonctions.</div>
 
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Export complet</h3>
         <p class="meta">Marques, modèles, motorisations, pannes, campagnes, fiches expert (remise en état + coût + conséquences), protocoles dérivés, DTC et bulletins.</p>
@@ -416,7 +417,7 @@
         <div><h2>Poste de diagnostic</h2><p class="card-sub"><strong id="app-user"></strong> · base du <span id="app-version">—</span></p></div>
       </div>
       <p class="meta" id="brand-count"></p>
-      <div id="tier-note" class="locknote hidden">👤 Accès tiers : la base est mise à jour <b>automatiquement au lancement</b> de votre connexion. Import, export et mise à jour manuelle sont réservés à l'administrateur.</div>
+      <div id="tier-note" class="locknote hidden">👤 Accès tiers : lecture seule, base synchronisée automatiquement au lancement, aucune sauvegarde locale. Import, export et mise à jour manuelle sont réservés à l'administrateur.</div>
       <nav class="jumpbar" aria-label="Navigation du diagnostic">
         <a href="#sec-search">🔎 Recherche</a><a href="#sec-vehicle">🚘 Véhicule</a>
         <a href="#sec-pannes">⚠️ Pannes</a><a href="#sec-tsb">📄 TSB</a>
@@ -518,7 +519,7 @@
         </label>
       </div>
       <button class="btn btn-admin btn-lg" onclick="massSearch()"><span>🔬</span> Lancer la recherche massive corrélée</button>
-      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Chaque fiche affiche 🔧 remise en état, 💶 coût et ⚠️ conséquences.</p>
+      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Chaque fiche affiche 🔧 remise en état, 💶 coût et ⚠️ conséquences. Plafond réduit et temporisé pour un tiers (anti-extraction).</p>
       <div id="mass-box"><p class="muted">Sélectionnez marque + modèle + motorisation, puis lancez la recherche.</p></div>
       <div id="release-info"></div>
     </div>
@@ -562,7 +563,7 @@
 <button class="totop" id="totop" onclick="__toTop()" aria-label="Remonter">↑</button>
 <div id="print-report"></div>
 
-<!-- ══════════ ORDRE IMPÉRATIF : app → repair → perf ══════════ -->
+<!-- ══════════ ORDRE IMPÉRATIF : app → repair → security → perf ══════════ -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="./firebase-config.js"></script>
@@ -571,6 +572,7 @@
 <script src="./maintenance.js"></script>
 <script src="./app.js"></script>
 <script src="./repair.js"></script>
+<script src="./security.js"></script>
 <script src="./perf.js"></script>
 
 <script>
