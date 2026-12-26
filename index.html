@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#05070f">
-<meta name="description" content="KEV FUSION 2026 — Plateforme de diagnostic automobile expert : pannes connues, campagnes de rappel, TSB, codes DTC, coûts de remise en état et plans d'entretien. Toutes marques 2017-2027.">
+<meta name="description" content="KEV FUSION 2026 — Diagnostic automobile expert : pannes connues, campagnes de rappel, TSB, codes DTC, compression et pression d'huile, coûts de remise en état, plans d'entretien jusqu'à 250 000 km. Toutes marques 2006-2027.">
 <title>KEV FUSION 2026 — Auto Diagnostic Pro</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png" fetchpriority="high">
@@ -83,9 +83,9 @@
   <!-- ══════════ ACCUEIL ══════════ -->
   <section id="screen-home" class="screen active">
     <div class="hero">
-      <div class="hero-tag"><span class="dot"></span> Base technique 2017 → 2027</div>
+      <div class="hero-tag"><span class="dot"></span> Base technique 2006 → 2027</div>
       <h1 class="hero-title">Le diagnostic automobile<br><span class="grad-txt">au niveau ingénieur.</span></h1>
-      <p class="hero-sub">Pannes connues, campagnes de rappel, bulletins techniques, codes DTC corrélés, coûts de remise en état et plans d'entretien détaillés — pour chaque marque, modèle, motorisation et puissance.</p>
+      <p class="hero-sub">Pannes connues, campagnes de rappel, bulletins techniques, codes DTC corrélés, compression et pression d'huile, coûts de remise en état et plans d'entretien jusqu'à 250 000 km — pour chaque marque, modèle, motorisation et puissance.</p>
       <div class="hero-stats">
         <div class="stat"><b id="hs-brands">—</b><i>marques</i></div>
         <div class="stat"><b id="hs-models">—</b><i>modèles</i></div>
@@ -110,13 +110,13 @@
       <button class="btn btn-primary btn-lg" onclick="requestAccess()"><span>📨</span> Envoyer la demande d'accès</button>
       <div class="or-sep"><span>ou</span></div>
       <button class="btn btn-ghost" onclick="showAdminLogin()">🔐 Espace administrateur</button>
-      <p class="meta center">Accès en lecture seule · synchronisation automatique de la base à chaque connexion · aucune donnée stockée sur l'appareil d'un tiers.</p>
+      <p class="meta center">Accès en lecture seule · synchronisation automatique à chaque connexion · aucune donnée stockée sur l'appareil d'un tiers.</p>
     </div>
 
     <div class="feature-grid">
-      <article class="feature"><span class="f-ico" style="--fc:#4ade80">⚠️</span><h3>Pannes & rappels</h3><p>Campagnes officielles corrélées au modèle et à la motorisation réellement sélectionnés.</p></article>
+      <article class="feature"><span class="f-ico" style="--fc:#4ade80">⚠️</span><h3>Pannes & rappels</h3><p>Campagnes officielles corrélées au modèle et à la motorisation réellement sélectionnés, 2006 à 2027.</p></article>
       <article class="feature"><span class="f-ico" style="--fc:#22d3ee">📄</span><h3>TSB & bulletins</h3><p>Notes techniques constructeur classées par criticité, avec procédure d'application.</p></article>
-      <article class="feature"><span class="f-ico" style="--fc:#f59e0b">🧰</span><h3>Plan d'entretien</h3><p>Normes d'huile, capacités, intervalles normal et sévère, distribution, freinage, SOH batterie.</p></article>
+      <article class="feature"><span class="f-ico" style="--fc:#f59e0b">📐</span><h3>Compression & huile</h3><p>Compression théorique et mini, écart entre cylindres, pression d'huile à 900 et 2000 tr/min.</p></article>
       <article class="feature"><span class="f-ico" style="--fc:#a78bfa">💶</span><h3>Remise en état chiffrée</h3><p>Méthode de réparation, coût estimatif pièces + MO et conséquences réelles si non traité.</p></article>
     </div>
   </section>
@@ -235,7 +235,7 @@
         <div class="locknote">🔒 Import et export de la base : administrateur uniquement. Un tiers ne dispose d'aucune persistance locale ni d'accès à ces fonctions.</div>
 
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Export complet</h3>
-        <p class="meta">Marques, modèles, motorisations, pannes, campagnes, fiches expert (remise en état + coût + conséquences), protocoles dérivés, DTC et bulletins.</p>
+        <p class="meta">Marques, modèles, motorisations, pannes, campagnes, fiches expert (remise en état + coût + conséquences), protocoles dérivés, DTC, bulletins et spécifications moteur.</p>
         <div class="btn-row">
           <button class="btn btn-success" onclick="exportJSON()">📤 Télécharger le JSON</button>
           <button class="btn btn-secondary" onclick="copyJSON()">📋 Copier</button>
@@ -392,9 +392,9 @@
         <div id="update-log" class="logbox"></div>
 
         <h3 class="sec-title"><i style="--sc:#4ade80"></i>Diffuser aux tiers</h3>
-        <div class="locknote">📡 Publie le palier courant (avec remise en état, coûts et conséquences) vers tous les tiers autorisés. Ils recevront la mise à jour <b>automatiquement à leur connexion</b>, avec notification. Les tiers ne peuvent ni importer ni exporter la base.</div>
+        <div class="locknote">📡 Publie le palier courant (remise en état, coûts, conséquences, compression et pression d'huile) vers tous les tiers autorisés. Ils recevront la mise à jour <b>automatiquement à leur connexion</b>, avec notification. Les tiers ne peuvent ni importer ni exporter la base.</div>
         <div id="release-state"></div>
-        <input type="text" id="broadcast-note" placeholder="Note de diffusion (ex : palier 6 — 10 000 fiches + coûts de remise en état)">
+        <input type="text" id="broadcast-note" placeholder="Note de diffusion (ex : palier 7 — 10 000 fiches + specs moteur 2006-2027)">
         <label class="switch">
           <input type="checkbox" id="broadcast-force" checked>
           <span class="slider"></span>
@@ -402,7 +402,7 @@
         </label>
         <button class="btn btn-success btn-lg" onclick="broadcastRelease()"><span>📡</span> Diffuser la mise à jour</button>
 
-        <div class="locknote">ℹ️ Chaque MAJ manuelle incrémente un palier : nouveaux axes croisés avec les motorisations, plus modèles, campagnes et TSB. Les fiches dérivées embarquent automatiquement 🔧 remise en état, 💶 coût et ⚠️ conséquences.</div>
+        <div class="locknote">ℹ️ Chaque MAJ manuelle incrémente un palier : nouveaux axes croisés avec les motorisations, plus modèles, campagnes et TSB. Les fiches dérivées embarquent 🔧 remise en état, 💶 coût et ⚠️ conséquences.</div>
         <h3 class="sec-title"><i style="--sc:#22d3ee"></i>Veille multi-sources</h3>
         <div id="veille-box" class="linkwrap"></div>
       </div>
@@ -430,7 +430,7 @@
       <h3 class="sec-title"><i style="--sc:#a78bfa"></i>Recherche par symptôme</h3>
       <div class="search-shell">
         <span class="search-ico">🔎</span>
-        <input type="text" id="expert-search" placeholder="courroie, AdBlue, servofrein, P0420, coût, conséquence…" oninput="expertSearch()">
+        <input type="text" id="expert-search" placeholder="courroie, AdBlue, compression, pression huile, P0420…" oninput="expertSearch()">
       </div>
       <p class="chips">
         <button class="chip" onclick="qs('courroie')">Courroie</button>
@@ -519,16 +519,17 @@
         </label>
       </div>
       <button class="btn btn-admin btn-lg" onclick="massSearch()"><span>🔬</span> Lancer la recherche massive corrélée</button>
-      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Chaque fiche affiche 🔧 remise en état, 💶 coût et ⚠️ conséquences. Plafond réduit et temporisé pour un tiers (anti-extraction).</p>
+      <p class="meta">Balayage des 52 axes techniques applicables à l'énergie, priorités famille motorisation, plus toutes les fiches base — triés par score de corrélation réel. Chaque fiche affiche 🔧 remise en état, 💶 coût et ⚠️ conséquences. Plafond réduit et temporisé pour un tiers.</p>
       <div id="mass-box"><p class="muted">Sélectionnez marque + modèle + motorisation, puis lancez la recherche.</p></div>
       <div id="release-info"></div>
     </div>
 
     <div class="card" id="sec-maint">
-      <h3 class="sec-title"><i style="--sc:#f59e0b"></i>Maintenance / plan d'entretien du véhicule</h3>
+      <h3 class="sec-title"><i style="--sc:#f59e0b"></i>Maintenance · compression · pression d'huile</h3>
+      <p class="meta">Plan d'entretien valable jusqu'à 250 000 km · compression théorique et minimale · écart admissible entre cylindres · pression d'huile à 900 et 2000 tr/min (moteur chaud).</p>
       <div id="maint-wrap" class="maint-wrap">
         <canvas id="maint-tools" aria-hidden="true"></canvas>
-        <div id="maint-box"><p class="muted">Sélectionnez une motorisation pour générer le plan d'entretien.</p></div>
+        <div id="maint-box"><p class="muted">Sélectionnez une motorisation pour générer le plan d'entretien et les valeurs moteur.</p></div>
       </div>
     </div>
 
@@ -539,7 +540,7 @@
       <button class="btn btn-secondary" onclick="toggleHistory()">📋 Afficher / masquer</button>
       <div id="hist-box" class="hidden"></div>
       <h3 class="sec-title sub"><i style="--sc:#4ade80"></i>Rapport</h3>
-      <button class="btn btn-admin" onclick="printReport()">🖨️ Générer le rapport PDF (diagnostic + coûts + entretien)</button>
+      <button class="btn btn-admin" onclick="printReport()">🖨️ Générer le rapport PDF (diagnostic + specs + coûts + entretien)</button>
       <h3 class="sec-title sub"><i style="--sc:#22d3ee"></i>Sources officielles & spécialisées</h3>
       <div class="links-row">
         <a target="_blank" rel="noopener" href="https://www.rappel.conso.gouv.fr/">Rappel Conso 🇫🇷</a>
@@ -556,18 +557,19 @@
     </div>
   </section>
 
-  <footer class="foot"><span>KEV FUSION 2026</span><i>Diagnostic · Rappels · TSB · DTC · Coûts · Entretien</i></footer>
+  <footer class="foot"><span>KEV FUSION 2026</span><i>Diagnostic · Rappels · TSB · DTC · Compression · Coûts · Entretien</i></footer>
 </main>
 
 <button id="install-btn" class="install-fab hidden" onclick="installApp()">📲 Installer l'application</button>
 <button class="totop" id="totop" onclick="__toTop()" aria-label="Remonter">↑</button>
 <div id="print-report"></div>
 
-<!-- ══════════ ORDRE IMPÉRATIF : app → repair → security → perf ══════════ -->
+<!-- ══════════ ORDRE IMPÉRATIF : data → data_extend → enrich → maintenance → app → repair → security → perf ══════════ -->
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 <script src="./firebase-config.js"></script>
 <script src="./data.js"></script>
+<script src="./data_extend.js"></script>
 <script src="./enrich.js"></script>
 <script src="./maintenance.js"></script>
 <script src="./app.js"></script>
@@ -649,6 +651,8 @@
   }
   function paintStats(){
     var b=count("mir_data/brands"), m=count("mir_data/models"), f=count("mir_data/expert")+count("mir_data/issues");
+    if(!b && typeof BRANDS!=="undefined") b=BRANDS.length;
+    if(!m && typeof MODELS_ALL!=="undefined") m=MODELS_ALL.length;
     if(b) animNum(document.getElementById("hs-brands"),b);
     if(m) animNum(document.getElementById("hs-models"),m);
     if(f) animNum(document.getElementById("hs-fiches"),f);
@@ -656,6 +660,10 @@
   paintStats(); setTimeout(paintStats,1500); setInterval(paintStats,6000);
   if(typeof BRANDS!=="undefined"){ var hb=document.getElementById("hs-brands"); if(hb&&hb.textContent==="—") hb.textContent=BRANDS.length.toLocaleString("fr-FR"); }
   if(typeof MODELS_ALL!=="undefined"){ var hm=document.getElementById("hs-models"); if(hm&&hm.textContent==="—") hm.textContent=MODELS_ALL.length.toLocaleString("fr-FR"); }
+  if(typeof EXPERT!=="undefined"&&typeof CAMPAIGNS!=="undefined"){
+    var hf=document.getElementById("hs-fiches");
+    if(hf&&hf.textContent==="—") hf.textContent=(EXPERT.length+CAMPAIGNS.length).toLocaleString("fr-FR");
+  }
 
   window.__toTop=function(){ window.scrollTo({top:0,behavior:"smooth"}); sfx("tick"); };
   var tt=document.getElementById("totop");
