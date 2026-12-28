@@ -1,0 +1,46 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "admins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !root.child('admins').child($uid).exists() && newData.val() === true && root.child('admins').numChildren() === 0"
+      }
+    },
+
+    "access": {
+      "users": {
+        ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".indexOn": ["status", "date"],
+        "$uid": {
+          ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "newData.hasChildren(['prenom','status','date'])",
+          "prenom": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40" },
+          "status": {
+            ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'accepted' || newData.val() === 'refused' || newData.val() === 'revoked')",
+            ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (auth.uid === $uid && newData.val() === 'pending' && !data.exists()))"
+          },
+          "date": { ".validate": "newData.isNumber()" },
+          "device": { ".validate": "newData.isString()" },
+          "$other": { ".validate": true }
+        }
+      }
+    },
+
+    "data": {
+      "brands":   { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" },
+      "models":   { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true", ".indexOn": ["brandId"] },
+      "motors":   { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" },
+      "issues":   { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true", ".indexOn": ["brandId"] },
+      "expert":   { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true", ".indexOn": ["brandId"] },
+      "dtc":      { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" },
+      "version":  { ".read": "auth != null", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" },
+      "release":  { ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('access').child('users').child(auth.uid).child('status').val() === 'accepted')", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" },
+      "integrity":{ ".read": "auth != null", ".write": "auth != null && root.child('admins').child(auth.uid).val() === true" }
+    }
+  }
+}
